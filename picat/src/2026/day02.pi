@@ -1,0 +1,24 @@
+frequencies(List) = Map =>
+    Map = new_map(),
+    foreach (X in List)
+        Map.put(X, Map.get(X, 0) + 1)
+    end.
+
+parse('r') = 0.
+parse('o') = 1.
+parse('y') = 2.
+parse('g') = 3.
+parse('b') = 4.
+parse('v') = 5.
+
+jump(Dest) = cond(Dest > 0, Dest, Dest + 6).
+
+totalDistance(Colors) = fold(([Color, Acc] -> Acc + jump(Color - (Acc mod 6))), 0, Colors).
+
+main([File]) =>
+    Colors = File.read_file_lines.first.map(parse),
+    printf("Part1: %w; ", totalDistance(Colors)),
+    ColorsFreq = frequencies(Colors),
+    ColorsNonRedDistance = [Color : (Color = Count) in ColorsFreq, Color != 0].sort_down.totalDistance,
+    Rounds = [cond(Color == 0, Count, Count - 1) : (Color = Count) in ColorsFreq].sum,
+    printf("Part2: %w%n", ColorsNonRedDistance + Rounds * 6).
