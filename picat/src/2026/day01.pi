@@ -1,0 +1,15 @@
+import util.
+
+frequencies(List) = Map =>
+    Map = new_map(),
+    foreach (X in List)
+        Map.put(X, Map.get(X, 0) + 1)
+    end.
+
+main([File]) =>
+    Ids = File.read_file_lines.map(to_int),
+    FreqMap = frequencies(Ids),
+    SortedMap = sort_down([(Count, Id) : (Id = Count) in FreqMap]),
+    SortedIds = [Id : (Count, Id) in SortedMap],
+    printf("Part1: %w; ", SortedIds.take(3).prod),
+    printf("Part2: %w%n", SortedIds.drop(SortedIds.len - 3).prod).
