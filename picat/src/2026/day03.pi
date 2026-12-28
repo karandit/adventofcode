@@ -1,0 +1,36 @@
+isSquarePart1(R, C, R1, C1, Coords, M) => R1 > R, C1 > C, R1 - R == C1 - C, M[R1, C] == '#', M[R, C1] == '#'.
+
+isSquarePart2(R, C, R1, C1, Coords, M), R1 > R =>
+    abs (C1 - C) <= R1 - R,
+    %printf("%nR: %w; C: %w; R1: %w; C1: %w;", R, C, R1, C1),
+    G = R1 - R,
+    D = R1 - R - (C1 -C),
+    D >= 0,
+    D mod 2 == 0,
+    Shi = D div 2,
+    %printf("G: %w; D: %w; Shi: %w; ", G, D, Shi),
+    Shi < G,
+    PAr = R + Shi,
+    PAc = C + G - Shi,
+    PAr > 0, PAr <= M.length,
+    PAc > 0, PAc <= M[1].length,
+    M[PAr, PAc] == '#',
+
+    PBr = R1 - Shi,
+    PBc = C1 - G + Shi,
+    PBr > 0, PBr <= M.length,
+    PBc > 0, PBc <= M[1].length,
+    M[PBr, PBc] == '#',
+    %printf("Found"),
+    true.
+
+main([File]) =>
+    Rs = File.read_file_lines,
+    M = {{C: C in R}: R in Rs},
+    Coords = [(R,C): R in 1..M.len, C in 1..M[1].len, M[R, C] == '#'],
+
+    Part1 = [[1: (R1,C1) in Coords, isSquarePart1(R, C, R1, C1, Coords, M)].length: (R,C) in Coords].sum,
+    printf("Part1: %w; ", Part1),
+
+    Part2 = [[1: (R1,C1) in Coords, isSquarePart2(R, C, R1, C1, Coords, M)].length: (R,C) in Coords].sum,
+    printf("Part2: %w%n ", Part2).
